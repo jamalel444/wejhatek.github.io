@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="0Jsuc_u8pUdpSPKZE6G4K4pRfl_g03r4DVe6lPQJ3HY" />
+<title>وجهتك | دليلك للربح من الإنترنت</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1117;
+    --paper: #f8f7f3;
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --gold: #f59e0b;
+    --green: #10b981;
+    --green-light: #d1fae5;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --white: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Cairo', sans-serif; background: var(--paper); color: var(--ink); line-height: 1.7; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; right: 0; left: 0; z-index: 100;
+    background: rgba(248,247,243,0.95); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem; height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo { font-size: 1.4rem; font-weight: 900; color: var(--ink); }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 0.88rem; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: flex; align-items: center; padding: 6rem 2rem 4rem; max-width: 920px; margin: 0 auto; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--accent-light); color: var(--accent);
+    font-size: 0.82rem; font-weight: 700; padding: 0.35rem 1rem;
+    border-radius: 100px; margin-bottom: 2rem;
+  }
+  .hero-tag::before { content:''; width:8px; height:8px; background:var(--accent); border-radius:50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+  .hero h1 { font-size: clamp(2.2rem,6vw,4rem); font-weight:900; line-height:1.2; margin-bottom:1.5rem; letter-spacing:-1px; }
+  .hero h1 em { font-style:normal; color:var(--accent); border-bottom: 4px solid var(--gold); }
+  .hero-sub { font-size:1.1rem; color:var(--muted); max-width:580px; margin-bottom:2.5rem; }
+  .hero-cta { display:flex; gap:1rem; flex-wrap:wrap; align-items:center; }
+  .btn-primary { background:var(--ink); color:var(--white); padding:0.85rem 2rem; border-radius:8px; text-decoration:none; font-weight:700; font-size:0.95rem; transition:transform 0.15s,box-shadow 0.15s; display:inline-block; }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,0.15); }
+  .btn-outline { border:2px solid var(--ink); color:var(--ink); padding:0.75rem 1.75rem; border-radius:8px; text-decoration:none; font-weight:700; font-size:0.95rem; transition:all 0.15s; display:inline-block; }
+  .btn-outline:hover { background:var(--ink); color:var(--white); }
+  .hero-stats { display:flex; gap:3rem; margin-top:4rem; padding-top:3rem; border-top:1px solid var(--border); flex-wrap:wrap; }
+  .stat-num { font-size:2rem; font-weight:900; line-height:1; }
+  .stat-label { font-size:0.85rem; color:var(--muted); margin-top:0.25rem; }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; }
+  .section-inner { max-width: 920px; margin: 0 auto; }
+  .section-label { font-size:0.78rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--accent); margin-bottom:0.75rem; }
+  .section-title { font-size:clamp(1.8rem,4vw,2.5rem); font-weight:900; line-height:1.25; margin-bottom:1rem; letter-spacing:-0.5px; }
+  .section-desc { color:var(--muted); font-size:1.05rem; max-width:620px; margin-bottom:3rem; }
+
+  /* PATH */
+  .path-section { background:var(--ink); color:var(--white); }
+  .path-section .section-label { color:var(--gold); }
+  .path-section .section-title { color:var(--white); }
+  .path-section .section-desc { color:rgba(255,255,255,0.55); }
+  .path-steps { display:grid; gap:1px; background:rgba(255,255,255,0.08); border-radius:12px; overflow:hidden; }
+  .path-step { background:var(--ink); padding:2rem 2.5rem; display:flex; align-items:flex-start; gap:1.5rem; transition:background 0.2s; }
+  .path-step:hover { background:#1a1d2a; }
+  .step-num { font-size:0.75rem; font-weight:900; color:var(--gold); letter-spacing:1px; min-width:2rem; margin-top:0.2rem; }
+  .step-content h3 { font-size:1.1rem; font-weight:700; color:var(--white); margin-bottom:0.35rem; }
+  .step-content p { font-size:0.9rem; color:rgba(255,255,255,0.5); }
+  .step-tips { margin-top:0.75rem; display:flex; flex-wrap:wrap; gap:0.5rem; }
+  .step-tip { font-size:0.78rem; background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.7); padding:0.2rem 0.7rem; border-radius:4px; }
+
+  /* METHODS */
+  .method-card { background:var(--white); border:1px solid var(--border); border-radius:16px; padding:2.5rem; margin-bottom:2rem; }
+  .method-header { display:flex; align-items:center; gap:1rem; margin-bottom:1.5rem; }
+  .method-icon { font-size:2.2rem; }
+  .method-title { font-size:1.3rem; font-weight:900; }
+  .method-badge { font-size:0.75rem; font-weight:700; padding:0.25rem 0.75rem; border-radius:100px; }
+  .badge-green { background:var(--green-light); color:var(--green); }
+  .badge-blue { background:var(--accent-light); color:var(--accent); }
+  .badge-gold { background:#fef3c7; color:#d97706; }
+  .method-desc { color:var(--muted); margin-bottom:1.5rem; font-size:0.95rem; line-height:1.8; }
+  .method-steps { list-style:none; display:grid; gap:0.75rem; margin-bottom:1.5rem; }
+  .method-steps li { display:flex; align-items:flex-start; gap:0.75rem; font-size:0.92rem; }
+  .method-steps li::before { content:'✓'; color:var(--green); font-weight:900; min-width:1.2rem; margin-top:0.1rem; }
+  .method-income { background:var(--paper); border-radius:8px; padding:1rem 1.25rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; }
+  .income-label { font-size:0.82rem; color:var(--muted); }
+  .income-value { font-size:0.95rem; font-weight:700; color:var(--green); }
+  .method-platforms { margin-top:1rem; }
+  .platform-title { font-size:0.82rem; color:var(--muted); margin-bottom:0.5rem; }
+  .platforms { display:flex; flex-wrap:wrap; gap:0.5rem; }
+  .platform { font-size:0.8rem; font-weight:600; background:var(--accent-light); color:var(--accent); padding:0.25rem 0.75rem; border-radius:6px; }
+
+  /* TOOLS */
+  .tools-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1.25rem; }
+  .tool-card { background:var(--white); border:1px solid var(--border); border-radius:12px; padding:1.5rem; transition:transform 0.2s,box-shadow 0.2s; }
+  .tool-card:hover { transform:translateY(-3px); box-shadow:0 12px 30px rgba(0,0,0,0.07); }
+  .tool-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem; }
+  .tool-name { font-weight:800; font-size:1rem; }
+  .tool-free { font-size:0.72rem; font-weight:700; color:var(--green); background:var(--green-light); padding:0.2rem 0.6rem; border-radius:4px; }
+  .tool-paid { font-size:0.72rem; font-weight:700; color:#d97706; background:#fef3c7; padding:0.2rem 0.6rem; border-radius:4px; }
+  .tool-desc { font-size:0.85rem; color:var(--muted); line-height:1.6; }
+
+  /* MISTAKES */
+  .mistakes-grid { display:grid; gap:1rem; }
+  .mistake-card { background:var(--white); border:1px solid var(--border); border-right:4px solid #ef4444; border-radius:12px; padding:1.5rem; display:flex; gap:1rem; align-items:flex-start; }
+  .mistake-num { font-size:1.5rem; font-weight:900; color:#ef4444; min-width:2rem; line-height:1; }
+  .mistake-title { font-weight:700; margin-bottom:0.3rem; }
+  .mistake-desc { font-size:0.88rem; color:var(--muted); }
+  .mistake-fix { margin-top:0.5rem; font-size:0.85rem; color:var(--green); font-weight:600; }
+
+  /* FAQ */
+  .faq-list { display:grid; gap:1rem; }
+  .faq-item { background:var(--white); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+  .faq-q { padding:1.25rem 1.5rem; font-weight:700; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:0.95rem; }
+  .faq-q::after { content:'＋'; color:var(--accent); font-size:1.2rem; }
+  .faq-a { padding:0 1.5rem 1.25rem; font-size:0.9rem; color:var(--muted); line-height:1.8; border-top:1px solid var(--border); padding-top:1rem; }
+
+  /* NEWSLETTER */
+  .newsletter-section { background:var(--accent); color:var(--white); }
+  .newsletter-section .section-title { color:var(--white); }
+  .newsletter-section .section-desc { color:rgba(255,255,255,0.75); }
+  .newsletter-form { display:flex; gap:0.75rem; max-width:480px; flex-wrap:wrap; }
+  .newsletter-form input { flex:1; min-width:220px; padding:0.85rem 1.25rem; border:none; border-radius:8px; font-family:'Cairo',sans-serif; font-size:0.95rem; outline:none; }
+  .btn-white { background:var(--white); color:var(--accent); padding:0.85rem 1.75rem; border:none; border-radius:8px; font-family:'Cairo',sans-serif; font-weight:700; font-size:0.95rem; cursor:pointer; transition:transform 0.15s; white-space:nowrap; }
+  .btn-white:hover { transform:translateY(-2px); }
+  .newsletter-promise { margin-top:1rem; font-size:0.82rem; color:rgba(255,255,255,0.6); }
+
+  footer { background:var(--ink); color:rgba(255,255,255,0.4); text-align:center; padding:2.5rem; font-size:0.85rem; }
+  footer strong { color:var(--white); }
+
+  @media(max-width:600px){
+    nav { padding:0 1rem; }
+    .nav-links { display:none; }
+    .hero { padding:5rem 1.25rem 3rem; }
+    section { padding:3.5rem 1.25rem; }
+    .hero-stats { gap:2rem; }
+    .path-step { padding:1.5rem; }
+    .method-card { padding:1.5rem; }
+    .newsletter-form { flex-direction:column; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" style="text-decoration:none" class="nav-logo">وجهت<span>ك</span></a>
+  <ul class="nav-links">
+    <li><a href="#path">خطوات البداية</a></li>
+    <li><a href="#articles">المقالات</a></li>
+    <li><a href="#methods">طرق الربح</a></li>
+    <li><a href="#tools">الأدوات</a></li>
+    <li><a href="#faq">أسئلة</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div>
+    <div class="hero-tag">دليلك للربح من الإنترنت</div>
+    <h1>ابدأ رحلتك نحو<br><em>الدخل الرقمي</em><br>من الصفر</h1>
+    <p class="hero-sub">لا خبرة مسبقة؟ لا مشكلة. وجهتك هو دليلك العربي الأمين الذي يأخذ بيدك من الصفر حتى أول دخل حقيقي من الإنترنت — بخطوات واضحة وبدون تعقيد.</p>
+    <div class="hero-cta">
+      <a href="#path" class="btn-primary">ابدأ من هنا</a>
+      <a href="#methods" class="btn-outline">استكشف طرق الربح</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">3+</div><div class="stat-label">طرق ربح مجربة</div></div>
+      <div><div class="stat-num">٠$</div><div class="stat-label">تكلفة البداية</div></div>
+      <div><div class="stat-num">100%</div><div class="stat-label">محتوى عربي أصيل</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PATH -->
+<section class="path-section" id="path">
+  <div class="section-inner">
+    <div class="section-label">خارطة الطريق</div>
+    <h2 class="section-title">من أين تبدأ؟</h2>
+    <p class="section-desc">كثيرون يفشلون لا لأنهم غير قادرين، بل لأنهم بدأوا بالخطوة الخاطئة. إليك الترتيب الصحيح:</p>
+    <div class="path-steps">
+      <div class="path-step">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h3>حدد مجالك بدقة</h3>
+          <p>اختر مجالاً تحبه وفيه طلب حقيقي. المجال الصح = نصف النجاح. لا تختر ما يربح فقط، بل ما تستطيع الكتابة عنه لسنوات.</p>
+          <div class="step-tips">
+            <span class="step-tip">🎯 ربح من الإنترنت</span>
+            <span class="step-tip">💪 الصحة واللياقة</span>
+            <span class="step-tip">📚 التعليم والتطوير</span>
+            <span class="step-tip">💻 التقنية</span>
+          </div>
+        </div>
+      </div>
+      <div class="path-step">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h3>أنشئ حضورك الرقمي</h3>
+          <p>موقع أو مدونة هو أساسك. ليس منصة اجتماعية تملكها شركة أخرى، بل ملكيتك الحقيقية على الإنترنت. ابدأ بموقع بسيط وطوّره مع الوقت.</p>
+          <div class="step-tips">
+            <span class="step-tip">✅ Netlify مجاني</span>
+            <span class="step-tip">✅ GitHub Pages</span>
+            <span class="step-tip">✅ WordPress</span>
+          </div>
+        </div>
+      </div>
+      <div class="path-step">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h3>أنتج محتوى يحل مشاكل حقيقية</h3>
+          <p>المحتوى الجيد لا يتحدث عن نفسه، بل يحل مشكلة للقارئ. اكتب إجابات لأسئلة يبحث عنها الناس فعلاً. استمر لمدة 3 أشهر على الأقل قبل أن تحكم على النتائج.</p>
+          <div class="step-tips">
+            <span class="step-tip">مقالات تفصيلية</span>
+            <span class="step-tip">أدلة عملية</span>
+            <span class="step-tip">مقارنات بين الأدوات</span>
+          </div>
+        </div>
+      </div>
+      <div class="path-step">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <h3>جلب الزيارات المجانية</h3>
+          <p>تعلّم أساسيات SEO — كيف تكتب عنواناً جيداً، وكيف تختار الكلمات المفتاحية، وكيف تجعل Google يجد موقعك. هذا الاستثمار يعطيك زيارات مجانية للأبد.</p>
+          <div class="step-tips">
+            <span class="step-tip">Google Search Console</span>
+            <span class="step-tip">Ubersuggest مجاني</span>
+            <span class="step-tip">كلمات مفتاحية طويلة</span>
+          </div>
+        </div>
+      </div>
+      <div class="path-step">
+        <div class="step-num">05</div>
+        <div class="step-content">
+          <h3>حوّل الزيارات لدخل</h3>
+          <p>بعد وصول الزيارات، أضف روابط التسويق بالعمولة، أو أعلانات Google AdSense، أو ابدأ ببيع منتجك الرقمي الأول. في هذه المرحلة الجمهور يثق بك ويشتري.</p>
+          <div class="step-tips">
+            <span class="step-tip">💰 AdSense</span>
+            <span class="step-tip">💰 عمولات Affiliate</span>
+            <span class="step-tip">💰 منتجات رقمية</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLES -->
+<section id="articles" style="background:var(--white)">
+  <div class="section-inner">
+    <div class="section-label">المقالات</div>
+    <h2 class="section-title">أسرع طرق لربح المال من الإنترنت</h2>
+    <p class="section-desc">مقالات عملية ومجربة تساعدك على تحقيق أول دخل حقيقي في أقصر وقت ممكن.</p>
+    <div class="topics-grid">
+
+      <div class="topic-card">
+        <div class="topic-icon">⚡</div>
+        <h3>كيف تربح أول 10$ من الإنترنت في أسبوع</h3>
+        <p>خطوات عملية مجربة للمبتدئين تماماً — لا خبرة ولا رأس مال مطلوب. ابدأ اليوم وليس غداً.</p>
+        <span class="topic-tag">ربح سريع</span>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-icon">🎯</div>
+        <h3>Fiverr للمبتدئين — كيف تحصل على أول طلب</h3>
+        <p>دليل كامل لإنشاء حساب Fiverr احترافي واختيار الخدمة المناسبة وجذب أول عميل بسرعة.</p>
+        <span class="topic-tag">فريلانس</span>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-icon">🤖</div>
+        <h3>كيف تستخدم ChatGPT لكسب المال</h3>
+        <p>5 طرق عملية لتحويل الذكاء الاصطناعي إلى مصدر دخل — كتابة، ترجمة، تلخيص، وأكثر.</p>
+        <span class="topic-tag">ذكاء اصطناعي</span>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-icon">📱</div>
+        <h3>الربح من تيك توك بدون متابعين</h3>
+        <p>استراتيجية مجربة لبناء حساب تيك توك من الصفر والبدء في تحقيق دخل خلال 30 يوماً.</p>
+        <span class="topic-tag">سوشيال ميديا</span>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-icon">✍️</div>
+        <h3>بيع مقالاتك بالعربية والربح منها</h3>
+        <p>كيف تبيع مهارة الكتابة العربية على منصات عالمية وتحصل على 5$ إلى 50$ لكل مقال.</p>
+        <span class="topic-tag">كتابة</span>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-icon">🛒</div>
+        <h3>أفضل برامج العمولة للعرب في 2025</h3>
+        <p>قائمة بأفضل برامج Affiliate تقبل العرب وتدفع بـ PayPal مع شرح طريقة التسجيل لكل واحد.</p>
+        <span class="topic-tag">عمولات</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- METHODS -->
+<section id="methods">
+  <div class="section-inner">
+    <div class="section-label">طرق الربح</div>
+    <h2 class="section-title">3 طرق مجربة للمبتدئين</h2>
+    <p class="section-desc">ليس كل طريقة تناسب الجميع. إليك أهم الطرق مع تفاصيل حقيقية حتى تختار ما يناسبك.</p>
+
+    <!-- METHOD 1 -->
+    <div class="method-card">
+      <div class="method-header">
+        <div class="method-icon">🤝</div>
+        <div>
+          <div class="method-title">التسويق بالعمولة (Affiliate Marketing)</div>
+          <span class="method-badge badge-green">الأنسب للمبتدئين</span>
+        </div>
+      </div>
+      <p class="method-desc">
+        التسويق بالعمولة ببساطة هو أنك توصي بمنتج أو خدمة لجمهورك، وعندما يشتري أحد عبر رابطك الخاص تحصل على نسبة من البيع تتراوح بين 5% و50% حسب المنتج. لا تحتاج لإنشاء منتج، ولا لخدمة عملاء، ولا لأي استثمار مبدئي.
+      </p>
+      <ul class="method-steps">
+        <li>سجّل في برنامج عمولة مثل Amazon Associates أو Fiverr Affiliates أو Hostinger</li>
+        <li>احصل على رابطك الخاص لكل منتج تريد الترويج له</li>
+        <li>اكتب مقالاً أو مراجعة صادقة عن المنتج على موقعك</li>
+        <li>عندما يضغط القارئ رابطك ويشتري، تحصل على عمولتك تلقائياً</li>
+        <li>كلما زادت زيارات موقعك، زاد دخلك من العمولات</li>
+      </ul>
+      <div class="method-income">
+        <div><div class="income-label">متوسط الدخل الشهري للمبتدئ</div><div class="income-value">50$ – 300$ في أول 6 أشهر</div></div>
+        <div><div class="income-label">بعد سنة من العمل المنتظم</div><div class="income-value">500$ – 2000$+</div></div>
+      </div>
+      <div class="method-platforms">
+        <div class="platform-title">أفضل البرامج للعرب:</div>
+        <div class="platforms">
+          <span class="platform">Amazon Associates</span>
+          <span class="platform">Fiverr Affiliates</span>
+          <span class="platform">Hostinger</span>
+          <span class="platform">Namecheap</span>
+          <span class="platform">Canva Pro</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- METHOD 2 -->
+    <div class="method-card">
+      <div class="method-header">
+        <div class="method-icon">🌐</div>
+        <div>
+          <div class="method-title">الموقع المتخصص (Niche Site)</div>
+          <span class="method-badge badge-blue">الأقوى على المدى البعيد</span>
+        </div>
+      </div>
+      <p class="method-desc">
+        موقع متخصص هو موقع يركز على موضوع واحد فقط ويغطيه بشكل عميق جداً. مثلاً: موقع متخصص في أدوات الذكاء الاصطناعي، أو موقع لمراجعة استضافات المواقع. هذا النوع من المواقع يجذب زيارات من Google ويربح من الإعلانات والعمولات تلقائياً حتى أثناء نومك.
+      </p>
+      <ul class="method-steps">
+        <li>اختر مجالاً ضيقاً فيه طلب لكن منافسة معقولة</li>
+        <li>أنشئ موقعاً بسيطاً (مثل موقعك هذا) وابدأ النشر</li>
+        <li>اكتب 20-30 مقالاً تفصيلياً يجيب على أسئلة حقيقية</li>
+        <li>أضف Google AdSense بعد وصول الزيارات</li>
+        <li>أدرج روابط عمولة في المقالات ذات الصلة</li>
+        <li>طوّر المحتوى وأضف صفحات جديدة باستمرار</li>
+      </ul>
+      <div class="method-income">
+        <div><div class="income-label">أول 3-6 أشهر</div><div class="income-value">بناء وتأسيس (صبر مطلوب)</div></div>
+        <div><div class="income-label">بعد سنة</div><div class="income-value">200$ – 1500$+ شهرياً</div></div>
+      </div>
+      <div class="method-platforms">
+        <div class="platform-title">أدوات مجانية تحتاجها:</div>
+        <div class="platforms">
+          <span class="platform">Google Search Console</span>
+          <span class="platform">Google Analytics</span>
+          <span class="platform">Ubersuggest</span>
+          <span class="platform">Netlify</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- METHOD 3 -->
+    <div class="method-card">
+      <div class="method-header">
+        <div class="method-icon">📦</div>
+        <div>
+          <div class="method-title">بيع المنتجات الرقمية</div>
+          <span class="method-badge badge-gold">الأعلى هامش ربح</span>
+        </div>
+      </div>
+      <p class="method-desc">
+        المنتج الرقمي هو أي شيء يمكن بيعه وتحميله رقمياً: كورس فيديو، كتاب إلكتروني، قوالب تصميم، أدوات Excel، أدلة PDF. تصنعه مرة واحدة وتبيعه آلاف المرات بدون أي تكلفة إضافية. هامش الربح 100% لأنه لا يوجد مخزون ولا شحن.
+      </p>
+      <ul class="method-steps">
+        <li>حدد مشكلة يعاني منها جمهورك وتعرف حلها</li>
+        <li>أنشئ منتجاً يحل هذه المشكلة (كورس، دليل، قوالب...)</li>
+        <li>استخدم Gumroad أو Payhip للبيع مجاناً بدون موقع</li>
+        <li>روّج لمنتجك عبر موقعك وقنوات التواصل الاجتماعي</li>
+        <li>اجمع آراء العملاء وطوّر المنتج باستمرار</li>
+      </ul>
+      <div class="method-income">
+        <div><div class="income-label">منتج بسعر 10$</div><div class="income-value">100 مبيعة = 1000$ صافي</div></div>
+        <div><div class="income-label">الإمكانية الحقيقية</div><div class="income-value">لا حد أقصى للدخل</div></div>
+      </div>
+      <div class="method-platforms">
+        <div class="platform-title">منصات البيع المجانية:</div>
+        <div class="platforms">
+          <span class="platform">Gumroad</span>
+          <span class="platform">Payhip</span>
+          <span class="platform">Lemon Squeezy</span>
+          <span class="platform">Ko-fi</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section style="background:var(--ink); color:var(--white);" id="tools">
+  <div class="section-inner">
+    <div class="section-label" style="color:var(--gold)">الأدوات</div>
+    <h2 class="section-title" style="color:var(--white)">أدوات مجانية لا غنى عنها</h2>
+    <p class="section-desc" style="color:rgba(255,255,255,0.55)">هذه الأدوات يستخدمها المحترفون وأغلبها مجاني تماماً.</p>
+    <div class="tools-grid">
+      <div class="tool-card" style="background:#1a1d2a;border-color:rgba(255,255,255,0.08)">
+        <div class="tool-top"><span class="tool-name" style="color:white">Canva</span><span class="tool-free">مجاني</span></div>
+        <p class="tool-desc" style="color:rgba(255,255,255,0.5)">تصميم صور المقالات والسوشيال ميديا وأغلفة المنتجات الرقمية بسهولة تامة بدون خبرة.</p>
+      </div>
+      <div class="tool-card" style="background:#1a1d2a;border-color:rgba(255,255,255,0.08)">
+        <div class="tool-top"><span class="tool-name" style="color:white">ChatGPT</span><span class="tool-free">مجاني</span></div>
+        <p class="tool-desc" style="color:rgba(255,255,255,0.5)">مساعدك في كتابة المحتوى وإيجاد الأفكار وتحسين النصوص. يوفر عليك ساعات من العمل.</p>
+      </div>
+      <div class="tool-card" style="background:#1a1d2a;border-color:rgba(255,255,255,0.08)">
+        <div class="tool-top"><span class="tool-name" style="color:white">Ubersuggest</span><span class="tool-free">مجاني</span></div>
+        <p class="tool-desc" style="color:rgba(255,255,255,0.5)">ابحث عن الكلمات المفتاحية التي يبحث عنها الناس واعرف منافسيك قبل الكتابة.</p>
+      </div>
+      <div class="tool-card" style="background:#1a1d2a;border-color:rgba(255,255,255,0.08)">
+        <div class="tool-top"><span class="tool-name" style="color:white">Google Analytics</span><span class="tool-free">مجاني</span></div>
+        <p class="tool-desc" style="color:rgba(255,255,255,0.5)">تابع زيارات موقعك، من أين يأتون، وما الصفحات الأكثر قراءة لتحسين استراتيجيتك.</p>
+      </div>
+      <div class="tool-card" style="background:#1a1d2a;border-color:rgba(255,255,255,0.08)">
+        <div class="tool-top"><span class="tool-name" style="color:white">Gumroad</span><span class="tool-free">مجاني</span></div>
+        <p class="tool-desc" style="color:rgba(255,255,255,0.5)">بيع منتجاتك الرقمية مباشرة. لا تكلفة مقدمة، فقط نسبة صغيرة من كل بيعة.</p>
+      </div>
+      <div class="tool-card" style="background:#1a1d2a;border-color:rgba(255,255,255,0.08)">
+        <div class="tool-top"><span class="tool-name" style="color:white">Netlify</span><span class="tool-free">مجاني</span></div>
+        <p class="tool-desc" style="color:rgba(255,255,255,0.5)">استضافة موقعك مجاناً مع رابط احترافي. ما تستخدمه الآن لموقع وجهتك.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISTAKES -->
+<section id="mistakes">
+  <div class="section-inner">
+    <div class="section-label">تحذير مهم</div>
+    <h2 class="section-title">أخطاء تقتل مشاريع المبتدئين</h2>
+    <p class="section-desc">90% ممن يفشلون في الربح من الإنترنت يقعون في هذه الأخطاء. اعرفها واتجنبها من البداية.</p>
+    <div class="mistakes-grid">
+      <div class="mistake-card">
+        <div class="mistake-num">1</div>
+        <div>
+          <div class="mistake-title">التوقع السريع</div>
+          <p class="mistake-desc">يتوقعون أرباحاً في أول أسبوع وعندما لا يحدث ذلك يستسلمون. الربح من الإنترنت يحتاج من 3 إلى 12 شهراً من العمل المنتظم.</p>
+          <p class="mistake-fix">✅ الحل: ضع هدفاً لمدة 6 أشهر وقيّم النتائج بعدها</p>
+        </div>
+      </div>
+      <div class="mistake-card">
+        <div class="mistake-num">2</div>
+        <div>
+          <div class="mistake-title">تجربة كل شيء في آن واحد</div>
+          <p class="mistake-desc">يجربون موقعاً وقناة يوتيوب وتيك توك وبودكاست في نفس الوقت. النتيجة: لا شيء ينجح لأن التركيز موزع.</p>
+          <p class="mistake-fix">✅ الحل: ركز على قناة واحدة فقط حتى تنجح، ثم وسّع</p>
+        </div>
+      </div>
+      <div class="mistake-card">
+        <div class="mistake-num">3</div>
+        <div>
+          <div class="mistake-title">المحتوى بدون قيمة حقيقية</div>
+          <p class="mistake-desc">يكتبون "10 طرق للربح من الإنترنت" بدون أي تجربة أو عمق. القراء يشعرون بذلك ولا يعودون.</p>
+          <p class="mistake-fix">✅ الحل: اكتب من تجربة أو بحث عميق حقيقي</p>
+        </div>
+      </div>
+      <div class="mistake-card">
+        <div class="mistake-num">4</div>
+        <div>
+          <div class="mistake-title">إهمال بناء قائمة البريد الإلكتروني</div>
+          <p class="mistake-desc">يركزون على السوشيال ميديا وينسون أن الخوارزميات تتغير. قائمة البريد ملكك أنت ولا يمكن لأحد أن يأخذها منك.</p>
+          <p class="mistake-fix">✅ الحل: ابدأ جمع الإيميلات من أول زيارة للموقع</p>
+        </div>
+      </div>
+      <div class="mistake-card">
+        <div class="mistake-num">5</div>
+        <div>
+          <div class="mistake-title">الانتظار حتى يكون كل شيء مثالياً</div>
+          <p class="mistake-desc">يؤجلون الإطلاق لأن الموقع "لم يكتمل بعد" أو المحتوى "ليس جاهزاً". المثالية عدو البداية.</p>
+          <p class="mistake-fix">✅ الحل: أطلق الآن وحسّن لاحقاً. انظر لموقعك هذا!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="background:var(--paper)" id="faq">
+  <div class="section-inner">
+    <div class="section-label">أسئلة شائعة</div>
+    <h2 class="section-title">أسئلة يسألها كل مبتدئ</h2>
+    <p class="section-desc">إجابات صريحة وبدون مبالغة على أكثر الأسئلة شيوعاً.</p>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">هل يمكن الربح من الإنترنت بدون رأس مال؟</div>
+        <div class="faq-a">نعم بالكامل. موقعك الآن على Netlify مجاني، أدوات الكتابة مجانية، برامج العمولة مجانية. كل ما تحتاجه هو وقت وجهد حقيقي. رأس المال الوحيد المطلوب هو وقتك.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">كم من الوقت يستغرق أول دخل حقيقي؟</div>
+        <div class="faq-a">بصدق: من 3 إلى 9 أشهر للموقع المتخصص والتسويق بالعمولة. العمل الحر (فريلانس) هو الأسرع ويمكن أن يعطيك دخلاً في أسابيع. لا تصدق من يقول "اربح 1000$ في يوم واحد".</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">هل أحتاج إلى معرفة البرمجة؟</div>
+        <div class="faq-a">لا. موقعك هذا تم إنشاؤه بمساعدة الذكاء الاصطناعي ورفعته بدون أي كود. كل الأدوات الحديثة لا تحتاج خبرة تقنية. ما تحتاجه هو مهارة الكتابة والتسويق.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">ما هو أفضل مجال للربح من الإنترنت بالعربية؟</div>
+        <div class="faq-a">المجالات الأكثر طلباً بالعربية: الربح من الإنترنت، الصحة واللياقة، تعلم اللغات، الطبخ، التقنية والتطبيقات. اختر المجال الذي تعرفه وتحبه، ليس فقط الأكثر ربحاً.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">هل يمكن إدارة الموقع من الهاتف فقط؟</div>
+        <div class="faq-a">نعم! كثير من المدونين الناجحين يديرون مواقعهم من الهاتف بالكامل. أدوات مثل Canva وChatGPT وحتى تعديل الموقع كلها تعمل بكفاءة على الهاتف.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section" id="newsletter">
+  <div class="section-inner">
+    <div class="section-label" style="color:rgba(255,255,255,0.6)">النشرة الأسبوعية</div>
+    <h2 class="section-title">انضم لآلاف المبتدئين العرب</h2>
+    <p class="section-desc">كل أسبوع: طريقة ربح جديدة، أداة مجانية مفيدة، وتجربة حقيقية من أرض الواقع — مباشرة إلى بريدك.</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="أدخل بريدك الإلكتروني" />
+      <button class="btn-white">اشترك مجاناً</button>
+    </div>
+    <p class="newsletter-promise">🔒 لن نرسل لك أي رسائل مزعجة. يمكنك إلغاء الاشتراك في أي وقت.</p>
+  </div>
+</section>
+
+<footer>
+  <p>صُنع بـ ❤️ لكل مبتدئ عربي يحلم بالاستقلال المالي &nbsp;|&nbsp; <strong>وجهتك</strong> &copy; 2025</p>
+</footer>
+
+</body>
+</html>
